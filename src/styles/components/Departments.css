@@ -1,0 +1,233 @@
+/* ═══════════════════════════════════════════════════════
+   Departments & Shared Page Styles
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Generic Page Layout ── */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.search-bar {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.search-bar .search-icon {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3); /* RTL */
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+}
+
+.search-bar .input {
+  padding-right: 40px; /* RTL */
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+  background: var(--surface-card);
+  border: 1px dashed var(--border-default);
+  border-radius: var(--radius-lg);
+}
+
+.empty-icon {
+  opacity: 0.5;
+  margin-bottom: var(--space-4);
+}
+
+/* ── Departments List ── */
+
+.departments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-5);
+}
+
+.dept-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: all var(--transition-base);
+  text-decoration: none;
+}
+
+.dept-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-4);
+}
+
+.dept-icon-wrapper {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dept-arrow {
+  transition: transform var(--transition-base), color var(--transition-fast);
+}
+
+.dept-card:hover .dept-arrow {
+  transform: translate(-4px, -4px); /* RTL */
+  color: var(--brand-500);
+}
+
+.dept-card__body {
+  flex: 1;
+  margin-bottom: var(--space-6);
+}
+
+.dept-title {
+  margin-bottom: var(--space-2);
+  color: var(--text-primary);
+}
+
+.dept-desc {
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dept-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-light);
+  margin-top: auto;
+}
+
+.dept-stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dept-tags {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ── Department Details ── */
+
+.dept-header-banner {
+  height: 120px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.dept-header-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(0,0,0,0.2));
+}
+
+.dept-header-content {
+  background: var(--surface-card);
+  padding: 0 var(--space-6) var(--space-6);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  border: 1px solid var(--border-default);
+  border-top: none;
+  margin-bottom: var(--space-6);
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-5);
+  position: relative;
+}
+
+.dept-header-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-xl);
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -48px;
+  border: 4px solid var(--bg-primary);
+  box-shadow: var(--shadow-md);
+  z-index: 1;
+}
+
+.dept-header-info {
+  flex: 1;
+  padding-top: var(--space-4);
+}
+
+.dept-details-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-6);
+}
+
+.dept-section {
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.dept-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.members-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-hover);
+}
+
+.member-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 1024px) {
+  .dept-details-grid {
+    grid-template-columns: 1fr;
+  }
+}

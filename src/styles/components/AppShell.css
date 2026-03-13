@@ -1,0 +1,42 @@
+/* ═══════════════════════════════════════════════════════
+   AppShell Layout Styles
+   ═══════════════════════════════════════════════════════ */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.app-shell__main {
+  flex: 1;
+  margin-right: var(--sidebar-width); /* RTL: margin on the right */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-right var(--transition-base);
+}
+
+.app-shell__content {
+  flex: 1;
+  padding: var(--space-6);
+  max-width: var(--content-max-width);
+  width: 100%;
+  animation: fadeIn var(--transition-base);
+}
+
+/* Handle collapsed sidebar */
+.sidebar--collapsed ~ .app-shell__main,
+.sidebar--collapsed + .app-shell__main {
+  margin-right: var(--sidebar-collapsed-width);
+}
+
+@media (max-width: 768px) {
+  .app-shell__main {
+    margin-right: 0;
+  }
+
+  .app-shell__content {
+    padding: var(--space-4);
+  }
+}
